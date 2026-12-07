@@ -1,0 +1,639 @@
+/* Swiz King — telas Home e Dish Details (tela de 393 × 852) */
+:root {
+    --laranja: #e07833;
+    --marinho: #05023b;
+    --marinho-claro: #333a56;
+    --oliva: #4f5a2c;
+    --texto: #111;
+    --cinza: #7a7a7a;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    background: #fff;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: var(--texto);
+    -webkit-font-smoothing: antialiased;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+button:focus-visible,
+.busca:focus-within {
+    outline: 3px solid #4d8dff;
+    outline-offset: 2px;
+}
+
+p, h1, h2 {
+    margin: 0;
+}
+
+.quadro {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 58px;
+    padding: 18px 24px 24px;
+}
+
+/* ---------- Aparelho ---------- */
+.iphone {
+    position: relative;
+    width: 429px;
+    height: 888px;
+    padding: 8px;
+    border-radius: 70px;
+    background: linear-gradient(90deg, #77766f 0%, #d9d8d4 1.5%, #9a9994 3%, #5d5c58 4%,
+        #a9a8a3 50%, #5d5c58 96%, #9a9994 97%, #d9d8d4 98.5%, #77766f 100%);
+    flex-shrink: 0;
+}
+
+.iphone::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 62px;
+    background: #000;
+}
+
+.botao-lateral {
+    position: absolute;
+    width: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #6f6e69, #c9c8c3, #77766f);
+}
+
+.botao-lateral.acao { left: -3px; top: 152px; height: 32px; }
+.botao-lateral.volume-mais { left: -3px; top: 214px; height: 60px; }
+.botao-lateral.volume-menos { left: -3px; top: 290px; height: 60px; }
+.botao-lateral.energia { right: -3px; top: 240px; height: 96px; }
+
+.tela {
+    position: relative;
+    width: 393px;
+    height: 852px;
+    margin: 10px;
+    border-radius: 52px;
+    overflow: hidden;
+    background-color: #fff;
+    /* Padrão de rabiscos de comida, bem suave, como no fundo do app */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.035' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 52q0-26 32-26t32 26z'/%3E%3Crect x='16' y='57' width='68' height='9' rx='4.5'/%3E%3Cpath d='M18 71h64q0 13-13 13H31q-13 0-13-13z'/%3E%3Cpath d='M38 38l3 1M52 34l3 1M64 40l3 1'/%3E%3Cpath d='M126 54l8 38h36l8-38z'/%3E%3Cpath d='M134 54l-4-26M144 54l-1-30M154 54l2-28M164 54l5-24'/%3E%3Cpath d='M30 128h42l-7 66H37z'/%3E%3Cpath d='M27 128h48M54 128l9-22'/%3E%3Cpath d='M118 132q38-18 78 4l-38 62z'/%3E%3Ccircle cx='146' cy='146' r='6'/%3E%3Ccircle cx='166' cy='158' r='5'/%3E%3Ccircle cx='152' cy='172' r='4'/%3E%3Ccircle cx='104' cy='94' r='14'/%3E%3Ccircle cx='104' cy='94' r='5'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 220px 220px;
+}
+
+.ilha {
+    position: absolute;
+    z-index: 10;
+    top: 11px;
+    left: 50%;
+    width: 125px;
+    height: 36px;
+    margin-left: -62.5px;
+    border-radius: 18px;
+    background: #000;
+    pointer-events: none;
+}
+
+.tela-app {
+    position: absolute;
+    inset: 0;
+}
+
+.tela-app[hidden] {
+    display: none;
+}
+
+.tela-app > * {
+    position: absolute;
+}
+
+/* ---------- Botões circulares laranja ---------- */
+.circulo-laranja {
+    width: 70px;
+    height: 65px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--laranja);
+    transition: transform 0.12s;
+}
+
+.circulo-laranja:active {
+    transform: scale(0.95);
+}
+
+.favorito svg {
+    width: 36px;
+    height: 36px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.5;
+}
+
+.favorito[aria-pressed="true"] svg {
+    fill: #fff;
+}
+
+/* ================= HOME ================= */
+.home .prato-fundo {
+    left: -1px;
+    right: 5px;
+    top: 489px;
+    bottom: -60px;
+    border-radius: 46px;
+    background: linear-gradient(180deg, #fff 0, #fff 150px, #e9e9e9 300px, #e3e3e3 400px);
+    box-shadow: 0 0 0 1.5px #d4d4d4, 0 -2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    left: 27px;
+    top: 70px;
+    width: 51px;
+    height: 46px;
+}
+
+.marca-nome {
+    left: 90px;
+    top: 78px;
+    font-family: 'Lobster Two', cursive;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 31.5px;
+    line-height: 1.2;
+    color: #000;
+    white-space: nowrap;
+}
+
+.home .favorito {
+    left: 309px;
+    top: 70px;
+}
+
+.avatar {
+    left: 12px;
+    top: 142px;
+    width: 77px;
+    height: 77px;
+    border-radius: 50%;
+    border: 1.6px solid #4a4a4a;
+    background: #fff;
+    object-fit: cover;
+}
+
+.ola {
+    left: 100px;
+    top: 151px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #000;
+    white-space: nowrap;
+}
+
+.local {
+    left: 102px;
+    top: 181px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9.8px;
+    line-height: 1.2;
+    color: #8e8e8e;
+    white-space: nowrap;
+}
+
+.pino {
+    width: 11px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.local span {
+    margin-top: 4px;
+}
+
+.seta-local {
+    width: 7px;
+    height: 5px;
+    margin-top: 5px;
+}
+
+.busca {
+    left: 14px;
+    top: 241px;
+    width: 366px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px;
+    border: 1.8px solid #c4bcb7;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    cursor: text;
+}
+
+.busca svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.busca input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 11.5px;
+    color: #333;
+}
+
+.busca input::placeholder {
+    color: #cfcfcf;
+}
+
+.busca input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+.categorias {
+    left: 0;
+    right: 0;
+    top: 320px;
+    height: 46px;
+    display: flex;
+    gap: 20.5px;
+    padding: 0 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.categorias::-webkit-scrollbar {
+    display: none;
+}
+
+.chip {
+    flex-shrink: 0;
+    min-width: 80px;
+    height: 46px;
+    padding: 0 22px;
+    border: 1.5px solid #d6b9ad;
+    border-radius: 23px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #15132a;
+    font-size: 16.5px;
+    font-weight: 500;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.chip.ativo {
+    min-width: 106px;
+    border-color: var(--marinho);
+    background: var(--marinho);
+    color: #fff;
+}
+
+.prato-home {
+    left: 18px;
+    top: 372px;
+    width: 370px;
+    display: block;
+    border-radius: 24px;
+}
+
+.prato-home img,
+.prato-detalhe {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.12));
+}
+
+.prato-home.empurrar-esquerda img { animation: empurrar-esquerda 0.35s ease; }
+.prato-home.empurrar-direita img { animation: empurrar-direita 0.35s ease; }
+
+@keyframes empurrar-esquerda {
+    40% { transform: translateX(-10px); }
+}
+
+@keyframes empurrar-direita {
+    40% { transform: translateX(10px); }
+}
+
+.seta-carrossel {
+    top: 542px;
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(200, 200, 200, 0.75);
+}
+
+.seta-carrossel svg {
+    width: 20px;
+    height: 20px;
+}
+
+.seta-carrossel.esquerda { left: 12px; }
+.seta-carrossel.direita { left: 350px; top: 540px; }
+
+.prato-titulo {
+    left: 0;
+    right: 9px;
+    top: 657px;
+    padding-left: 0;
+    text-align: center;
+    font-family: 'Abel', sans-serif;
+    font-size: 40px;
+    line-height: 1.2;
+    color: #111;
+}
+
+.prato-preco {
+    left: 0;
+    right: 20px;
+    top: 705px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--oliva);
+}
+
+.menu {
+    left: 36px;
+    top: 760px;
+    width: 322px;
+    height: 77px;
+    display: flex;
+    align-items: center;
+    gap: 8.6px;
+    padding: 0 10px;
+    border-radius: 39px;
+    background: var(--marinho);
+}
+
+.menu-item {
+    position: relative;
+    width: 68px;
+    height: 62px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--marinho-claro);
+}
+
+.menu-item.ativo {
+    background: var(--laranja);
+}
+
+.menu-item svg {
+    width: 40px;
+    height: 40px;
+}
+
+.menu-item.ativo svg {
+    width: 34px;
+    height: 34px;
+}
+
+.contador-carrinho {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: var(--laranja);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+}
+
+.contador-carrinho[hidden] {
+    display: none;
+}
+
+/* ================= DISH DETAILS ================= */
+.detalhes .prato-fundo {
+    left: -40px;
+    right: 6px;
+    top: -40px;
+    height: 449px;
+    border-radius: 40px;
+    background: linear-gradient(180deg, #d4d4d4 0, #d9d9d9 60px, #e3e3e3 100px, #f2f2f2 180px,
+        #f8f8f8 210px, #fcfcfc 240px, #fff 290px);
+    box-shadow: 0 0 0 1.5px #cdcdcd, 0 4px 7px rgba(0, 0, 0, 0.22);
+}
+
+.detalhes .voltar {
+    left: 17px;
+    top: 77px;
+}
+
+.voltar svg {
+    width: 34px;
+    height: 19px;
+}
+
+.detalhes .favorito {
+    left: 308px;
+    top: 77px;
+}
+
+.titulo-tela {
+    left: 0;
+    right: 24px;
+    top: 124.5px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #444;
+}
+
+.prato-detalhe {
+    left: 18px;
+    top: 205px;
+    width: 370px;
+}
+
+.quantidade {
+    left: 138px;
+    top: 512px;
+    width: 131px;
+    height: 43px;
+    display: grid;
+    grid-template-columns: 41px 1fr 40px;
+    border-radius: 9px;
+    overflow: hidden;
+    background: var(--marinho);
+    color: #fff;
+}
+
+.quantidade button,
+.quantidade output {
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    color: #fff;
+}
+
+.quantidade output {
+    border-left: 1px solid #4f4c7b;
+    border-right: 1px solid #4f4c7b;
+    font-size: 17px;
+}
+
+.quantidade button:active {
+    background: #1b1858;
+}
+
+.detalhe-nome {
+    left: 35px;
+    top: 582px;
+    font-size: 32.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: #000;
+}
+
+.detalhe-tipo {
+    left: 33px;
+    top: 622px;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #262626;
+}
+
+.detalhe-preco {
+    left: 290px;
+    top: 600px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--oliva);
+}
+
+.icone-estrela { left: 54px; top: 644px; width: 26px; height: 26px; }
+.icone-fogo { left: 146px; top: 640px; width: 26px; height: 31px; }
+.icone-tempo { left: 256px; top: 639px; width: 27px; height: 32px; }
+
+.dado {
+    top: 650px;
+    font-size: 15px;
+    line-height: 1.2;
+    color: var(--cinza);
+    white-space: nowrap;
+}
+
+.dado.avaliacao { left: 92px; }
+.dado.calorias { left: 182px; }
+.dado.tempo { left: 294px; }
+
+.descricao {
+    left: 34px;
+    top: 697px;
+    width: 330px;
+    font-size: 14.75px;
+    line-height: 17.7px;
+    color: #3e3e3e;
+}
+
+.descricao.aberta {
+    z-index: 2;
+    padding-bottom: 6px;
+    background: rgba(255, 255, 255, 0.94);
+}
+
+.ler-mais {
+    font-size: 14.75px;
+    color: #f0a46a;
+}
+
+.ler-mais:hover {
+    text-decoration: underline;
+}
+
+.adicionar {
+    left: 159px;
+    top: 764px;
+    width: 221px;
+    height: 77px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 0 11px;
+    border-radius: 39px;
+    background: var(--marinho);
+    color: #fff;
+    z-index: 3;
+    transition: transform 0.12s;
+}
+
+.adicionar:active {
+    transform: scale(0.98);
+}
+
+.adicionar-icone {
+    width: 68px;
+    height: 62px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--laranja);
+}
+
+.adicionar-icone svg {
+    width: 34px;
+    height: 32px;
+}
+
+.adicionar-texto {
+    font-size: 21px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.adicionar.confirmado .adicionar-icone {
+    animation: pulsar 0.5s ease;
+}
+
+@keyframes pulsar {
+    50% { transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
